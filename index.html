@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bean Free</title>
+  <meta name="description" content="A witty little tracker for your coffee-free streak and your cholesterol experiment.">
+  <meta name="theme-color" content="#FBF3E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1511" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bean Free">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-bean" aria-hidden="true"></span>
+        <span>Bean<b>Free</b></span>
+      </div>
+      <button class="icon-btn" id="openSettings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </header>
+
+    <!-- HOME -->
+    <main class="view" id="view-home">
+      <section class="counter">
+        <div class="counter-label" id="dayLabel">Day</div>
+        <div class="counter-num" id="dayNum">0</div>
+        <div class="counter-sub" id="daySub">coffee-free</div>
+      </section>
+
+      <section class="stage">
+        <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+        <button class="cup-btn" id="cupBtn" aria-label="Poke the coffee (it has feelings)">
+          <svg id="cup" viewBox="0 0 220 280" aria-hidden="true">
+            <defs>
+              <clipPath id="glassClip">
+                <path d="M38 52 L182 52 L166 244 Q164 262 146 262 L74 262 Q56 262 54 244 Z"/>
+              </clipPath>
+              <linearGradient id="coffeeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B9773F"/>
+                <stop offset="0.35" stop-color="#8A4E26"/>
+                <stop offset="1" stop-color="#4A2614"/>
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+                <stop offset=".25" stop-color="#fff" stop-opacity=".12"/>
+                <stop offset=".8" stop-color="#fff" stop-opacity=".05"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+              </linearGradient>
+            </defs>
+
+            <!-- shadow -->
+            <ellipse class="cup-shadow" cx="110" cy="270" rx="70" ry="7"/>
+
+            <!-- straw (behind front glass) -->
+            <g class="straw">
+              <path d="M130 246 L150 24 L176 6" fill="none" stroke="var(--straw)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M130 246 L150 24 L176 6" fill="none" stroke="var(--straw-stripe)" stroke-width="11" stroke-linecap="butt" stroke-dasharray="10 12" stroke-linejoin="round"/>
+            </g>
+
+            <!-- liquid -->
+            <g clip-path="url(#glassClip)">
+              <rect x="0" y="0" width="220" height="280" class="glass-inside"/>
+              <g id="liquid" class="liquid">
+                <g class="wave-wrap">
+                  <path class="wave back" d="M-220 8 Q-192 -2 -165 8 T-110 8 T-55 8 T0 8 T55 8 T110 8 T165 8 T220 8 T275 8 T330 8 L330 320 L-220 320 Z"/>
+                  <path class="wave front" fill="url(#coffeeGrad)" d="M-220 10 Q-192 0 -165 10 T-110 10 T-55 10 T0 10 T55 10 T110 10 T165 10 T220 10 T275 10 T330 10 L330 320 L-220 320 Z"/>
+                </g>
+                <!-- ice cubes -->
+                <g class="ice ice1"><rect x="56" y="-14" width="38" height="36" rx="9"/><path d="M64 -6 L76 -8" class="ice-shine"/></g>
+                <g class="ice ice2"><rect x="100" y="-8" width="34" height="32" rx="8"/><path d="M107 -1 L118 -3" class="ice-shine"/></g>
+                <g class="ice ice3"><rect x="76" y="14" width="30" height="28" rx="8"/></g>
+                <circle class="fizz f1" cx="80" cy="120" r="3"/>
+                <circle class="fizz f2" cx="140" cy="160" r="2.4"/>
+                <circle class="fizz f3" cx="104" cy="190" r="2"/>
+              </g>
+            </g>
+
+            <!-- glass body -->
+            <path class="glass" d="M38 52 L182 52 L166 244 Q164 262 146 262 L74 262 Q56 262 54 244 Z" fill="url(#glassGrad)"/>
+            <path class="glass-rim" d="M36 52 L184 52"/>
+            <path class="glass-shine" d="M54 76 L62 222"/>
+            <path class="glass-shine small" d="M64 70 L66 96"/>
+
+            <!-- condensation -->
+            <g class="drops">
+              <path class="drop d1" d="M160 90 q3 5 0 8 q-3 -3 0 -8z"/>
+              <path class="drop d2" d="M48 130 q3 5 0 8 q-3 -3 0 -8z"/>
+              <path class="drop d3" d="M170 150 q3 5 0 8 q-3 -3 0 -8z"/>
+            </g>
+
+            <!-- face -->
+            <g class="face" id="face">
+              <g class="eyes">
+                <ellipse class="eye" cx="90" cy="150" rx="7" ry="9"/>
+                <ellipse class="eye" cx="132" cy="150" rx="7" ry="9"/>
+                <circle class="eye-glint" cx="92.5" cy="146" r="2.4"/>
+                <circle class="eye-glint" cx="134.5" cy="146" r="2.4"/>
+              </g>
+              <path class="brow" id="browL" d="M80 134 Q90 130 99 134"/>
+              <path class="brow" id="browR" d="M122 134 Q132 130 141 134"/>
+              <ellipse class="cheek" cx="76" cy="168" rx="9" ry="5"/>
+              <ellipse class="cheek" cx="146" cy="168" rx="9" ry="5"/>
+              <path class="mouth" id="mouth" d="M100 176 Q111 168 122 176"/>
+              <path class="tear" id="tear" d="M84 162 q5 9 0 13 q-5 -4 0 -13z"/>
+            </g>
+          </svg>
+        </button>
+      </section>
+
+      <section class="next" id="nextBox">
+        <div class="next-row">
+          <span class="next-emoji" id="nextEmoji">🫘</span>
+          <span class="next-text" id="nextText"></span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      </section>
+
+      <button class="big-btn" id="checkinBtn">
+        <span class="big-btn-main" id="checkinMain">I stayed coffee-free today</span>
+        <span class="big-btn-sub" id="checkinSub">Tap to claim your bragging rights</span>
+      </button>
+      <button class="slip-btn" id="slipBtn">I had coffee 😬</button>
+
+      <section class="stats">
+        <div class="stat"><div class="stat-num" id="statBest">0</div><div class="stat-lbl">best streak</div></div>
+        <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">total free days</div></div>
+        <div class="stat"><div class="stat-num" id="statCups">0</div><div class="stat-lbl">g of beans saved</div></div>
+      </section>
+    </main>
+
+    <!-- LABS -->
+    <main class="view" id="view-labs" hidden>
+      <h1 class="view-title">The Science Bit 🧪</h1>
+      <p class="view-lede">Does ditching coffee move your numbers? Log every blood test and we'll see.</p>
+
+      <div class="compare" id="compare"></div>
+
+      <div class="card chart-card" id="chartCard">
+        <div class="card-head">
+          <h2>Over time</h2>
+          <div class="legend">
+            <span><i class="sw sw-ldl"></i>LDL</span>
+            <span><i class="sw sw-hdl"></i>HDL</span>
+          </div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <div class="chart-tip" id="chartTip" hidden></div>
+      </div>
+
+      <div class="card retest" id="retest"></div>
+
+      <button class="big-btn alt" id="addLabBtn">
+        <span class="big-btn-main">+ Add a blood test</span>
+        <span class="big-btn-sub">Your "before" results count too</span>
+      </button>
+
+      <div class="lab-list" id="labList"></div>
+      <p class="fineprint">Fun app, not a doctor. Numbers are for tracking. Talk to your doctor about what they mean for you.</p>
+    </main>
+
+    <!-- BADGES -->
+    <main class="view" id="view-badges" hidden>
+      <h1 class="view-title">Trophy Shelf 🏆</h1>
+      <p class="view-lede" id="badgeLede"></p>
+      <div class="badges" id="badges"></div>
+    </main>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-view="home"><span class="tab-ico">☕</span><span>Streak</span></button>
+      <button class="tab" data-view="labs"><span class="tab-ico">🫀</span><span>Labs</span></button>
+      <button class="tab" data-view="badges"><span class="tab-ico">🏆</span><span>Trophies</span></button>
+    </nav>
+  </div>
+
+  <!-- SHEETS -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <section class="sheet" id="sheet-onboard" hidden>
+    <div class="sheet-grip"></div>
+    <div class="onboard-art" aria-hidden="true">☕️➡️🫀</div>
+    <h2>Breaking up with coffee?</h2>
+    <p>Bold. Brave. Slightly unhinged. We love it.<br>When did your coffee-free era begin?</p>
+    <label class="field"><span>Start date</span><input type="date" id="onStart"></label>
+    <button class="big-btn" id="onGo"><span class="big-btn-main">Let's do this</span></button>
+  </section>
+
+  <section class="sheet" id="sheet-slip" hidden>
+    <div class="sheet-grip"></div>
+    <h2>Had a coffee? 😬</h2>
+    <p>No shame. Science needs honest data. Your streak resets, but your best streak and total days stay in the vault.</p>
+    <button class="big-btn danger" id="slipConfirm"><span class="big-btn-main">Yes, the bean got me</span></button>
+    <button class="ghost-btn" data-close>Nope, misclick. I'm strong.</button>
+  </section>
+
+  <section class="sheet" id="sheet-lab" hidden>
+    <div class="sheet-grip"></div>
+    <h2 id="labSheetTitle">Add blood test</h2>
+    <form id="labForm" autocomplete="off">
+      <label class="field"><span>Test date</span><input type="date" id="labDate" required></label>
+      <div class="unit-toggle" role="radiogroup" aria-label="Units">
+        <button type="button" class="unit" data-unit="mgdl">mg/dL</button>
+        <button type="button" class="unit" data-unit="mmol">mmol/L</button>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>Total</span><input type="number" step="any" inputmode="decimal" id="labTotal"></label>
+        <label class="field"><span>LDL <em>(the "bad" one)</em></span><input type="number" step="any" inputmode="decimal" id="labLdl"></label>
+        <label class="field"><span>HDL <em>(the good one)</em></span><input type="number" step="any" inputmode="decimal" id="labHdl"></label>
+        <label class="field"><span>Triglycerides</span><input type="number" step="any" inputmode="decimal" id="labTg"></label>
+      </div>
+      <label class="field"><span>Note (optional)</span><input type="text" id="labNote" placeholder="e.g. fasting, new lab…"></label>
+      <button class="big-btn" type="submit"><span class="big-btn-main">Save results</span></button>
+      <button class="ghost-btn danger-text" type="button" id="labDelete" hidden>Delete this test</button>
+    </form>
+  </section>
+
+  <section class="sheet" id="sheet-settings" hidden>
+    <div class="sheet-grip"></div>
+    <h2>Settings</h2>
+    <label class="field"><span>Current streak started on</span><input type="date" id="setStart"></label>
+    <div class="field"><span>Cholesterol units</span>
+      <div class="unit-toggle" id="setUnits">
+        <button type="button" class="unit" data-unit="mgdl">mg/dL</button>
+        <button type="button" class="unit" data-unit="mmol">mmol/L</button>
+      </div>
+    </div>
+    <p class="hint">Your data lives only on this phone. Make a backup now and then.</p>
+    <div class="row-btns">
+      <button class="ghost-btn boxed" id="exportBtn">Save backup</button>
+      <label class="ghost-btn boxed">Restore backup<input type="file" id="importFile" accept="application/json" hidden></label>
+    </div>
+    <button class="ghost-btn danger-text" id="resetBtn">Erase everything</button>
+    <button class="big-btn" data-close><span class="big-btn-main">Done</span></button>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
