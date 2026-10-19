@@ -293,3 +293,32 @@ h1, h2, .counter-num, .big-btn-main, .brand, .stat-num { font-family: "Fredoka",
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* home fits one screen: the cup absorbs whatever height is left */
+#view-home:not([hidden]) {
+  display: flex; flex-direction: column;
+  height: calc(100dvh - 60px - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: 430px;
+}
+#view-home .counter { flex: none; margin-top: 0; }
+#view-home .counter-label { font-size: 11px; }
+#view-home .counter-num { font-size: clamp(56px, 11dvh, 120px); border: 0; padding: 0; display: block; margin: 0 auto; cursor: pointer; }
+#view-home .counter-sub { font-size: 15px; }
+#view-home .stage { flex: 1 1 auto; min-height: 0; margin-top: 6px; }
+#view-home .bubble { font-size: 14px; padding: 7px 12px; min-height: 0; flex: none; }
+#view-home .cup-btn { flex: 1 1 auto; min-height: 0; width: 100%; margin-top: 10px; display: flex; justify-content: center; }
+#view-home #cup { width: auto; height: 100%; max-height: 300px; max-width: 100%; }
+#view-home .next { flex: none; margin-top: 6px; padding: 8px 12px; }
+#view-home .next-row { font-size: 14px; }
+#view-home .bar { margin-top: 6px; height: 8px; }
+#view-home .stats { flex: none; margin-top: 8px; gap: 8px; }
+#view-home .stat { padding: 6px 4px; border-radius: 12px; }
+#view-home .stat-num { font-size: 20px; line-height: 1.1; }
+#view-home .stat-lbl { font-size: 11px; }
+#view-home .big-btn { flex: none; min-height: 64px; margin-top: 10px; padding: 10px 16px; }
+#view-home .big-btn-main { font-size: 20px; }
+#view-home .slip-btn { flex: none; margin: 2px auto 0; padding: 6px 14px; font-size: 14px; }
+@media (max-height: 700px) {
+  #view-home .big-btn-sub { display: none; }
+  #view-home .big-btn { min-height: 56px; }
+}

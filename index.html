@@ -36,7 +36,7 @@
     <main class="view" id="view-home">
       <section class="counter">
         <div class="counter-label" id="dayLabel">Day</div>
-        <div class="counter-num" id="dayNum">0</div>
+        <button class="counter-num" id="dayNum" aria-label="Day count">0</button>
         <div class="counter-sub" id="daySub">coffee-free</div>
       </section>
 
@@ -128,17 +128,18 @@
         <div class="bar"><div class="bar-fill" id="barFill"></div></div>
       </section>
 
+      <section class="stats">
+        <div class="stat"><div class="stat-num" id="statBest">0</div><div class="stat-lbl">best streak</div></div>
+        <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">total free days</div></div>
+        <div class="stat"><div class="stat-num" id="statCups">0</div><div class="stat-lbl">g of beans saved</div></div>
+      </section>
+
       <button class="big-btn" id="checkinBtn">
         <span class="big-btn-main" id="checkinMain">I stayed coffee-free today</span>
         <span class="big-btn-sub" id="checkinSub">Tap to claim your bragging rights</span>
       </button>
       <button class="slip-btn" id="slipBtn">I had coffee 😬</button>
 
-      <section class="stats">
-        <div class="stat"><div class="stat-num" id="statBest">0</div><div class="stat-lbl">best streak</div></div>
-        <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">total free days</div></div>
-        <div class="stat"><div class="stat-num" id="statCups">0</div><div class="stat-lbl">g of beans saved</div></div>
-      </section>
     </main>
 
     <!-- LABS -->

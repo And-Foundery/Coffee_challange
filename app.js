@@ -91,12 +91,39 @@
     "I miss being your whole personality.",
     "Ethiopian, washed, notes of jasmine… and you said NO?",
     "Hey. Psst. 15g, 250ml, 93°C. Just saying.",
+    "I put on extra ice for you. Nothing? Okay.",
+    "My therapist says I need to let you go. I said no.",
+    "Remember the gooseneck kettle? It remembers you.",
+    "Water isn't even a drink. It's just… wet air.",
+    "I've been practising my bloom. For no one apparently.",
+    "If you loved me you'd at least sniff me.",
+    "Don't look at me like that. I'm a SAFE coffee. Filtered!",
+    "You're glowing. Is it hydration? Disgusting.",
+    "The grinder misses you. It said so. Loudly. At 6am.",
+    "I'm starting a support group: Beans Anonymous.",
   ];
 
   const SLIP_LINES = [
     "I knew you'd come back 😏 …don't get used to it.",
     "Welcome back, bestie. Tomorrow you'll dump me again, won't you?",
     "Ha! Gotcha. Okay, fine, reset and go again. I'll wait.",
+  ];
+
+  const SUB_LINES = [
+    "days coffee-free", "days of pure willpower", "days your barista has been worried",
+    "days without bean juice", "days the V60 has been gathering dust", "days of suspiciously calm hands",
+    "days and the beans are nervous", "days of being unbrewable",
+  ];
+
+  const NUMBER_JOKES = [
+    "That number is bigger than your patience before coffee used to be.",
+    "Each digit was earned without a single drip. Respect.",
+    "Fun fact: this number is 100% decaf.",
+    "Scientists confirm: this number is cholesterol's least favourite.",
+    "Tap all you want, it only goes up by not drinking coffee 😌",
+    "This counter runs on spite and water.",
+    "Your heart called. It wants this number framed.",
+    "Bigger number, smaller LDL. That's the dream, anyway.",
   ];
 
   const CHECKIN_TOASTS = [
@@ -108,6 +135,11 @@
     "Boom. Streak +1. Barista in shambles.",
     "Saved today. Absolute hero behaviour 🦸",
     "Today's brew: willpower, served cold 🧊",
+    "Coffee: 0. You: undefeated 🥊",
+    "The V60 has entered its villain era. You don't care. Iconic.",
+    "Another day the beans lost. They're filing a complaint ☕📝",
+    "Your cholesterol just felt a disturbance in the force ✨",
+    "Proof that mornings exist without coffee. Who knew?!",
   ];
 
   const AGAIN_TOASTS = [
@@ -201,7 +233,7 @@
 
     els.dayLabel.textContent = slipped ? "Fresh start" : "Day";
     els.dayNum.textContent = n;
-    els.daySub.textContent = slipped ? "tomorrow. We go again." : n === 1 ? "coffee-free. It begins." : "days coffee-free";
+    els.daySub.textContent = slipped ? "tomorrow. We go again." : n === 1 ? "coffee-free. It begins." : hashPick(SUB_LINES, today());
 
     if (slipped) {
       setLevel(1);
@@ -598,6 +630,7 @@
   els.slipBtn.addEventListener("click", () => openSheet("slip"));
   $("slipConfirm").addEventListener("click", slip);
   els.cupBtn.addEventListener("click", poke);
+  els.dayNum.addEventListener("click", () => { replay(els.dayNum, "pop"); toast(pick(NUMBER_JOKES)); });
   els.scrim.addEventListener("click", () => closeSheets());
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeSheets()));
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showView(t.dataset.view)));
