@@ -1,10 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1F9D74"/>
-  <circle cx="256" cy="256" r="200" fill="#DDF3EA" opacity=".18"/>
-  <g transform="rotate(-25 256 256)">
-    <ellipse cx="256" cy="256" rx="118" ry="160" fill="#4A2614"/>
-    <path d="M256 104 C206 190 306 322 256 408" fill="none" stroke="#C8956A" stroke-width="22" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2DBA8A"/>
+      <stop offset="1" stop-color="#178A64"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98A4F"/>
+      <stop offset=".4" stop-color="#8A4E26"/>
+      <stop offset="1" stop-color="#4A2614"/>
+    </linearGradient>
+    <clipPath id="glass">
+      <path d="M150 150 L362 150 L340 400 Q337 428 309 428 L203 428 Q175 428 172 400 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- full-bleed background: iOS rounds the corners itself -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="270" r="190" fill="#FFFFFF" opacity=".10"/>
+
+  <!-- sparkles -->
+  <path d="M96 128 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="#FFF6C9"/>
+  <path d="M414 236 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z" fill="#FFF6C9"/>
+  <circle cx="406" cy="128" r="9" fill="#FFF6C9"/>
+
+  <!-- straw -->
+  <path d="M282 400 L304 108 L344 80" fill="none" stroke="#F06A8A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282 400 L304 108 L344 80" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-dasharray="16 18" stroke-linejoin="round"/>
+
+  <!-- coffee + ice -->
+  <g clip-path="url(#glass)">
+    <rect x="140" y="140" width="232" height="300" fill="#DDF3FB" opacity=".55"/>
+    <path d="M130 205 Q160 192 190 205 T250 205 T310 205 T370 205 L370 440 L130 440 Z" fill="url(#coffee)"/>
+    <rect x="178" y="180" width="58" height="54" rx="13" fill="#E6F7FF" opacity=".85" stroke="#fff" stroke-width="4"/>
+    <rect x="244" y="190" width="52" height="48" rx="12" fill="#E6F7FF" opacity=".85" stroke="#fff" stroke-width="4"/>
   </g>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#fff" stroke-width="30"/>
-  <path d="M118 394 L394 118" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+  <path d="M150 150 L362 150 L340 400 Q337 428 309 428 L203 428 Q175 428 172 400 Z" fill="none" stroke="#2B1A12" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M146 150 L366 150" stroke="#2B1A12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M176 182 L188 380" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- happy face -->
+  <g>
+    <path d="M206 296 Q220 280 234 296" fill="none" stroke="#2B1A12" stroke-width="10" stroke-linecap="round"/>
+    <path d="M278 296 Q292 280 306 296" fill="none" stroke="#2B1A12" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="200" cy="326" rx="16" ry="9" fill="#F06A8A" opacity=".6"/>
+    <ellipse cx="312" cy="326" rx="16" ry="9" fill="#F06A8A" opacity=".6"/>
+    <path d="M226 322 Q256 362 286 322 Z" fill="#6B2A1A" stroke="#2B1A12" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M240 340 Q256 352 272 340" fill="none" stroke="#F06A8A" stroke-width="7" stroke-linecap="round"/>
+  </g>
 </svg>

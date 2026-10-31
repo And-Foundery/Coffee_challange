@@ -47,70 +47,63 @@
     { d: 90, e: "🧪", n: "Lab-Ready Legend", q: "90 days. Perfect time to check those numbers!" },
     { d: 120, e: "🧘", n: "Filter-Free Spirit", q: "Zen. Calm. Not jittery. Who even are you?" },
     { d: 180, e: "🚀", n: "Half-Year Hero", q: "Six months. You're basically a myth now." },
-    { d: 365, e: "👑", n: "The Unbrewable", q: "One year. Coffee has written a sad song about you." },
+    { d: 365, e: "👑", n: "The Unbrewable", q: "One year. Coffee wrote you a fan letter." },
   ];
 
   const DAY_LINES = {
-    1: "Day one? Cute. Let's see how long this lasts. ☕",
-    2: "Day two. I can smell the bluff from here.",
-    3: "Three days?! Who ARE you?",
-    4: "Day four. I've started leaving voicemails.",
-    5: "Five days. I'm not crying, it's condensation.",
-    6: "Six days. The V60 asked about you. I said you moved on.",
-    7: "A WHOLE WEEK?! I'm calling my lawyer, Mr. Bean.",
-    10: "Double digits. I've started journaling about you.",
-    14: "Two weeks. I gave your mug to Herbal Tea. Happy now?",
-    21: "21 days. They say that's a habit. I say that's cruel.",
-    30: "A month. I've accepted it. Mostly. Not really.",
-    45: "45 days. I've been ice-olated for so long.",
-    60: "Two months. Fine. FINE. Your heart wins.",
-    90: "90 days. Go get those labs. I'll be here. Melting.",
-    100: "100 days. I'm framing this. Sadly.",
+    1: "Day one! I'm officially your cheerleader now 📣",
+    2: "Day two! Look at you, all disciplined and glowing ✨",
+    3: "Three days?! Who ARE you? (I love it.)",
+    4: "Day four! Your heart just sent me a thank-you note 💌",
+    5: "Five days! I'm so proud I'm fizzing.",
+    6: "Six days! The V60 asked about you. I said you're thriving.",
+    7: "A WHOLE WEEK! Somebody get this person a trophy 🏆",
+    10: "Double digits! I'm doing a happy little slosh.",
+    14: "Two weeks! You're basically a wellness influencer now.",
+    21: "21 days! It's a habit now. A beautiful, beanless habit.",
+    30: "A month! I'm framing this moment. Smile! 📸",
+    45: "45 days! You make water look cool.",
+    60: "Two months! Your arteries are writing you a love song 🎶",
+    90: "90 days! Lab time. Go show those numbers who's boss 🧪",
+    100: "100 days! Triple digits! I'm screaming (happily)!",
   };
 
   const CUP_LINES = [
-    "I'm not crying. It's condensation.",
-    "Remember our mornings? The bloom? The pour? No? Cool cool cool.",
-    "You used to grind for me. Fresh. Every single day.",
-    "Is it the cholesterol? It's the cholesterol, isn't it.",
-    "I'm paper-filtered! I'm one of the good ones!",
-    "Fine. Drink your water. Hope it's… hydrating.",
-    "One sip. For old times' sake? …No? Respect.",
-    "I've been ice-olated.",
-    "Your arteries called. They said thanks. Rude.",
-    "I'm melting. Emotionally AND literally.",
-    "Who's that? Herbal tea?? Wow. Just wow.",
-    "I could've been your cold brew forever.",
-    "Every day you skip me, a barista sheds one tear.",
-    "I'll just sit here. Being delicious. Alone.",
-    "You look… less jittery. I hate it.",
-    "Your heart's doing great. Mine's in pieces. Ice pieces.",
-    "Okay, you're good at this. Annoyingly good.",
-    "Do you even miss the aroma? Don't answer that.",
-    "Stop poking me. Unless it's to drink me. Then poke away.",
-    "I miss being your whole personality.",
-    "Ethiopian, washed, notes of jasmine… and you said NO?",
-    "Hey. Psst. 15g, 250ml, 93°C. Just saying.",
-    "I put on extra ice for you. Nothing? Okay.",
-    "My therapist says I need to let you go. I said no.",
-    "Remember the gooseneck kettle? It remembers you.",
-    "Water isn't even a drink. It's just… wet air.",
-    "I've been practising my bloom. For no one apparently.",
-    "If you loved me you'd at least sniff me.",
-    "Don't look at me like that. I'm a SAFE coffee. Filtered!",
-    "You're glowing. Is it hydration? Disgusting.",
-    "The grinder misses you. It said so. Loudly. At 6am.",
-    "I'm starting a support group: Beans Anonymous.",
+    "Plot twist: I'm just here to cheer you on. 📣",
+    "I'm the only coffee that supports your goals. Iconic, right?",
+    "You + water = power couple 💧",
+    "Your cholesterol is shaking in its little boots.",
+    "Fun fact: I'm 100% decorative now. And thriving.",
+    "Look at you not drinking me. Proud mom moment.",
+    "I've been promoted from beverage to mascot. Living my best life.",
+    "Ice ice baby! Too cold? Too cold.",
+    "You're glowing. Is it hydration? It's hydration.",
+    "Your heart called. It said 'keep going, bestie'.",
+    "Poke me again, I dare you. I'm ticklish 😆",
+    "I'm basically a motivational poster with a straw.",
+    "No caffeine, all vibes.",
+    "Your arteries are doing a happy dance right now 💃",
+    "Remember: every day counts. Especially this one!",
+    "I'm a lucky charm now. Rub my glass for good LDL.",
+    "If willpower were coffee, you'd be a double shot.",
+    "The V60 sends its regards. It's on vacation now 🏖️",
+    "You're crushing it. Like beans. But nicer.",
+    "Today's forecast: 100% chance of you winning.",
+    "Hydrated, focused, unstoppable. Who's that? Oh, YOU.",
+    "I don't need to be drunk to be appreciated. Growth!",
+    "Every tap gives me +1 happiness. Science.",
+    "Somewhere, a doctor just smiled and doesn't know why.",
+    "You're my favourite human. Don't tell the barista.",
   ];
 
   const SLIP_LINES = [
-    "I knew you'd come back 😏 …don't get used to it.",
-    "Welcome back, bestie. Tomorrow you'll dump me again, won't you?",
-    "Ha! Gotcha. Okay, fine, reset and go again. I'll wait.",
+    "One cup! No biggie. Tomorrow we go again, champ 💪",
+    "Hey, it happens! Your best streak is safe with me 🔐",
+    "Reset button pressed. Comeback mode: ON 🚀",
   ];
 
   const SUB_LINES = [
-    "days coffee-free", "days of pure willpower", "days your barista has been worried",
+    "days coffee-free", "days of pure willpower", "days of pure sparkle",
     "days without bean juice", "days the V60 has been gathering dust", "days of suspiciously calm hands",
     "days and the beans are nervous", "days of being unbrewable",
   ];
@@ -173,9 +166,9 @@
 
   /* ---------- cup face ---------- */
   const MOODS = {
-    pout:  { m: "M101 178 Q111 172 121 178", l: "M80 134 Q90 130 99 134", r: "M122 134 Q132 130 141 134", sad: false, fill: false },
-    sad:   { m: "M98 182 Q111 170 124 182", l: "M80 137 L99 130", r: "M122 130 L141 137", sad: true, fill: false },
-    shock: { m: "M103 176 Q111 164 119 176 Q111 190 103 176 Z", l: "M80 130 Q90 120 99 129", r: "M122 129 Q132 120 141 130", sad: false, fill: true },
+    smile: { m: "M99 174 Q111 186 123 174", l: "M80 133 Q90 128 99 133", r: "M122 133 Q132 128 141 133", sad: false, fill: false },
+    grin:  { m: "M97 173 Q111 189 125 173", l: "M80 132 Q90 126 99 132", r: "M122 132 Q132 126 141 132", sad: false, fill: false },
+    shock: { m: "M99 172 Q111 194 123 172 Z", l: "M80 129 Q90 120 99 128", r: "M122 128 Q132 120 141 129", sad: false, fill: true },
     smug:  { m: "M98 174 Q115 184 126 168", l: "M80 130 Q90 124 99 131", r: "M122 136 L141 135", sad: false, fill: false },
     happy: { m: "M96 172 Q111 192 126 172 Z", l: "M80 132 Q90 126 99 132", r: "M122 132 Q132 126 141 132", sad: false, fill: true },
   };
@@ -203,7 +196,7 @@
 
   function baseMood() {
     if (slippedToday()) return "smug";
-    return milestoneInfo(current()).progress > 0.45 ? "sad" : "pout";
+    return milestoneInfo(current()).progress > 0.45 ? "grin" : "smile";
   }
 
   function setLevel(fullness) {
@@ -324,7 +317,7 @@
     let line;
     do { line = pick(CUP_LINES); } while (line === els.bubble.textContent && CUP_LINES.length > 1);
     say(line);
-    setMood(Math.random() < 0.5 ? "shock" : "sad", 1200);
+    setMood(Math.random() < 0.5 ? "shock" : "happy", 1200);
   }
 
   /* ---------- toast ---------- */
